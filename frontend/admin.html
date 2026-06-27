@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin - Shalom Shop</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span class="logo-text">SHALOM</span>
+          <span class="logo-sub">SHOP</span>
+        </div>
+        <h3>Admin</h3>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-page="dashboard">
+          <i class="fas fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-page="products">
+          <i class="fas fa-box"></i>
+          <span>Productos</span>
+        </div>
+        <div class="nav-item" data-page="categories">
+          <i class="fas fa-tags"></i>
+          <span>Categorías</span>
+        </div>
+        <div class="nav-item" data-page="news">
+          <i class="fas fa-newspaper"></i>
+          <span>Noticias</span>
+        </div>
+        <div class="nav-item" data-page="stock">
+          <i class="fas fa-warehouse"></i>
+          <span>Control de Stock</span>
+        </div>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="btnLogout">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <h2 id="pageTitle">Dashboard</h2>
+        <div class="user-info">
+          <i class="fas fa-user-circle"></i>
+          <span id="adminEmail">admin</span>
+        </div>
+      </div>
+
+      <div class="content-area" id="contentArea">
+        <!-- Contenido dinámico -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal genérico -->
+  <div class="modal" id="modal">
+    <div class="modal-content" id="modalContent">
+      <!-- Contenido dinámico -->
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

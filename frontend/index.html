@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shalom Shop - Tienda Online</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Banner promocional fijo -->
+  <div class="top-banner">
+    <p>🎉 20% DE DESCUENTO EN TODA LA TIENDA | Envíos GRATIS por Shalom a todo el Perú 🇵🇪</p>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="logo">
+        <div class="logo-box">
+          <span class="logo-text">SHALOM</span>
+          <span class="logo-sub">SHOP</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="cart-btn" id="cartBtn" aria-label="Carrito">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Buscar productos...">
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <!-- Menú hamburguesa lateral -->
+  <nav class="side-menu" id="sideMenu">
+    <div class="side-menu-header">
+      <h3>Categorías</h3>
+      <button class="close-menu" id="closeMenu"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="category-list" id="categoryList">
+      <li><a href="#" data-category="all" class="active">Todos los productos</a></li>
+    </ul>
+  </nav>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <section class="products-section">
+      <div class="section-header">
+        <h2 id="categoryTitle">Todos los productos</h2>
+        <p class="results-count" id="resultsCount"></p>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <!-- Los productos se cargan dinámicamente -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de detalle de producto -->
+  <div class="modal" id="productModal">
+    <div class="modal-content product-detail">
+      <button class="close-modal" id="closeProductModal"><i class="fas fa-times"></i></button>
+      <div class="product-detail-content" id="productDetailContent">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal del carrito -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content cart-modal">
+      <div class="cart-header">
+        <h3><i class="fas fa-shopping-cart"></i> Tu Carrito</h3>
+        <button class="close-modal" id="closeCartModal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- Items dinámicos -->
+      </div>
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal">S/ 0.00</span>
+        </div>
+        <button class="btn-buy" id="btnBuy">Comprar por WhatsApp</button>
+      </div>
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Tu carrito está vacío</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de confirmación de compra -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content checkout-modal">
+      <button class="close-modal" id="closeCheckoutModal"><i class="fas fa-times"></i></button>
+      <div class="checkout-content">
+        <div class="checkout-icon">
+          <i class="fab fa-whatsapp"></i>
+        </div>
+        <h3>Confirmar Pedido</h3>
+        
+        <div class="checkout-summary">
+          <h4>Resumen del pedido:</h4>
+          <div id="checkoutItems"></div>
+          <div class="checkout-total">
+            <span>Monto Total a Pagar:</span>
+            <span id="checkoutTotal">S/ 0.00</span>
+          </div>
+        </div>
+
+        <div class="payment-info">
+          <div class="payment-method">
+            <i class="fas fa-mobile-alt"></i>
+            <div>
+              <p><strong>Paga con Yape:</strong></p>
+              <p class="yape-number">+51 978 624 661</p>
+            </div>
+          </div>
+          
+          <div class="warning-box">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p><strong>ADVERTENCIA:</strong> Es obligatorio enviar la captura de pantalla del Yape junto con este mensaje para confirmar tu pedido.</p>
+          </div>
+        </div>
+
+        <button class="btn-whatsapp" id="btnConfirmWhatsApp">
+          <i class="fab fa-whatsapp"></i> Continuar a WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/51978624661" class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Shalom Shop</h4>
+        <p>Tu tienda de confianza para perfumes y zapatillas originales en Perú.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <p><i class="fab fa-whatsapp"></i> +51 978 624 661</p>
+      </div>
+      <div class="footer-section">
+        <h4>Envíos</h4>
+        <p>Envíos GRATIS a todo el Perú por Shalom</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Shalom Shop. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
